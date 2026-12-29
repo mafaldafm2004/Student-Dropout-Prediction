@@ -4,6 +4,16 @@
 
 Classification of higher education students into three ordered classes: **Dropout < Enrolled < Graduate**.
 
+## About the project
+
+Identifying students at risk of dropping out early allows institutions to support them in time. This project uses demographic, socioeconomic and academic data to predict whether a student will drop out, remain enrolled or graduate.
+
+We compare several machine learning models and look at three questions:
+
+- **Which model best predicts the three outcomes?** The classes are imbalanced, so we use macro F1, which gives each class the same weight.
+- **Does using the order of the classes help?** We compare standard classifiers with an ordinal one (Frank & Hall).
+- **Can the predicted probabilities be trusted?** We measure calibration before and after applying two calibration methods.
+
 ## Data
 
 The file `data.csv` is the [Predict Students' Dropout and Academic Success](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success) dataset (UCI), with 4424 students and 36 features.
