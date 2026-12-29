@@ -3,6 +3,7 @@
 **Authors:** Mafalda de Freitas Monteiro, Inês Anjos Rosário and Luís Afonso Nogueira e Silva
 
 Classification of higher education students into three ordered classes: **Dropout < Enrolled < Graduate**.
+
 *Coursework project originally developed between October and December 2025 (uploaded later to the repository).*
 
 ## About the project
