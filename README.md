@@ -33,7 +33,38 @@ The file `data.csv` is the [Predict Students' Dropout and Academic Success](http
 - **Calibration:** each model is evaluated uncalibrated and with the `sigmoid` and `isotonic` methods.
 - **Metrics:** precision, recall, F1, Brier score, ECE and confusion matrix.
 
-The results are in the notebook [`project_DACO.ipynb`](project_DACO.ipynb).
+## Results
+
+Results on the test set (885 students). Higher is better for accuracy, macro F1 and recall; lower is better for Brier score and ECE. The best macro F1, Brier score and ECE are in bold.
+
+| Model | Calibration | Accuracy | Macro F1 | Enrolled recall | Brier | ECE |
+|---|---|---|---|---|---|---|
+| Logistic Regression | None | 0.73 | 0.70 | 0.62 | 0.1224 | **0.0115** |
+| Logistic Regression | sigmoid | 0.77 | 0.69 | 0.32 | 0.1106 | 0.0284 |
+| Logistic Regression | isotonic | 0.77 | 0.69 | 0.38 | 0.1112 | 0.0261 |
+| Random Forest | None | 0.75 | 0.70 | 0.57 | 0.1137 | 0.0592 |
+| Random Forest | sigmoid | 0.76 | 0.70 | 0.45 | 0.1087 | 0.0354 |
+| Random Forest | isotonic | 0.77 | **0.71** | 0.43 | 0.1094 | 0.0232 |
+| XGBoost | None | 0.75 | 0.69 | 0.47 | 0.1125 | 0.0694 |
+| XGBoost | sigmoid | 0.76 | 0.69 | 0.42 | 0.1090 | 0.0329 |
+| XGBoost | isotonic | 0.76 | 0.67 | 0.31 | **0.1086** | 0.0189 |
+| Ordinal (Frank & Hall) | None | 0.73 | 0.70 | 0.64 | 0.1223 | 0.0382 |
+| Ordinal (Frank & Hall) | sigmoid | 0.77 | 0.68 | 0.31 | 0.1098 | 0.0298 |
+| Ordinal (Frank & Hall) | isotonic | 0.77 | 0.68 | 0.32 | 0.1108 | 0.0283 |
+| MLP | None | 0.70 | 0.66 | 0.52 | 0.1400 | 0.1154 |
+| MLP | sigmoid | 0.74 | 0.65 | 0.30 | 0.1211 | 0.0180 |
+| MLP | isotonic | 0.74 | 0.62 | 0.19 | 0.1232 | 0.0270 |
+
+**Main findings**
+
+- **Best model:** Random Forest with isotonic calibration has the highest macro F1 (0.71), but the margin is small: Logistic Regression and the ordinal model reach 0.70 without calibration. The MLP has the lowest macro F1.
+- **Ordinal approach:** using the order of the classes did not improve on standard Logistic Regression.
+- **Calibration:** both methods lowered the Brier score of every model. ECE also improved for every model except Logistic Regression, which was already well calibrated.
+- **Hardest class:** Enrolled is the most difficult class to predict. Calibration raised accuracy but lowered Enrolled recall in every model, so the best choice depends on whether reliable probabilities or detecting this class matters more.
+
+These results come from a single train/calibration/test split, so small differences between models should be interpreted with caution.
+
+The full classification reports and confusion matrices are in the notebook [`project_DACO.ipynb`](project_DACO.ipynb).
 
 ## How to run
 
