@@ -1,6 +1,6 @@
 # Predicting Student Dropout and Academic Success
 
-**Authors:** Mafalda de Freitas Monteiro, Inês Anjos Rosário and Luís Afonso Nogueira e Silva
+**Authors:** Mafalda de Freitas Monteiro, Inês Anjos Rosário and Luís Afonso Nogueira e Silva 
 
 Classification of higher education students into three ordered classes: **Dropout < Enrolled < Graduate**.
 
